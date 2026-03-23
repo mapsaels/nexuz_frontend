@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+    --primary: 213 94% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 25% 20%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 190 90% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 213 94% 48%;
+    --radius: 0.75rem;
+
+    /* Nexuz Command Center tokens */
+    --nexuz-dark: 222 47% 6%;
+    --nexuz-dark-card: 222 30% 10%;
+    --nexuz-dark-card-hover: 222 30% 13%;
+    --nexuz-dark-border: 222 20% 18%;
+    --nexuz-blue: 213 94% 48%;
+    --nexuz-blue-glow: 213 94% 58%;
+    --nexuz-green: 152 69% 45%;
+    --nexuz-amber: 38 92% 50%;
+    --nexuz-red: 0 72% 55%;
+    --nexuz-cyan: 190 90% 50%;
+    --nexuz-purple: 270 70% 55%;
+    --nexuz-yellow: 50 100% 50%;
+    --nexuz-soft-teal: 175 50% 45%;
+    --nexuz-soft-orange: 25 85% 55%;
+    --nexuz-pastel-purple: 270 50% 65%;
+    --nexuz-soft-red: 5 70% 58%;
+    --nexuz-light-green: 140 55% 50%;
+    --nexuz-soft-blue: 210 60% 55%;
+    --nexuz-text-primary: 0 0% 100%;
+    --nexuz-text-secondary: 220 10% 65%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 20% 92%;
+    --card: 222 35% 8%;
+    --card-foreground: 210 20% 92%;
+    --popover: 222 35% 8%;
+    --popover-foreground: 210 20% 92%;
+    --primary: 213 94% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 25% 14%;
+    --secondary-foreground: 210 15% 85%;
+    --muted: 222 25% 12%;
+    --muted-foreground: 215 15% 52%;
+    --accent: 190 90% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 22% 16%;
+    --input: 222 22% 16%;
+    --ring: 213 94% 48%;
+    --sidebar-background: 222 35% 6%;
+    --sidebar-foreground: 210 15% 85%;
+    --sidebar-primary: 213 94% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 25% 12%;
+    --sidebar-accent-foreground: 210 15% 85%;
+    --sidebar-border: 222 22% 16%;
+    --sidebar-ring: 213 94% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .nexuz-glow {
+    box-shadow: 0 0 30px -5px hsl(213 94% 48% / 0.4);
+  }
+  .nexuz-glow-sm {
+    box-shadow: 0 0 15px -3px hsl(213 94% 48% / 0.3);
+  }
+  .nexuz-glow-green {
+    box-shadow: 0 0 20px -5px hsl(152 69% 45% / 0.4);
+  }
+  .nexuz-glow-amber {
+    box-shadow: 0 0 20px -5px hsl(38 92% 50% / 0.4);
+  }
+  .nexuz-glow-red {
+    box-shadow: 0 0 20px -5px hsl(0 72% 55% / 0.4);
+  }
+  .nexuz-card-dark {
+    background: hsl(var(--nexuz-dark-card));
+    border: 1px solid hsl(var(--nexuz-dark-border));
+  }
+  .nexuz-gradient-text {
+    background: linear-gradient(135deg, hsl(213, 94%, 55%), hsl(190, 90%, 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nexuz-hero-gradient {
+    background: linear-gradient(180deg, hsl(222, 47%, 4%) 0%, hsl(222, 47%, 7%) 50%, hsl(213, 94%, 6%) 100%);
+  }
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  .glass-card-dark {
+    background: hsl(222 35% 8% / 0.7);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(222 22% 18% / 0.6);
+  }
+  .command-gradient {
+    background: linear-gradient(135deg, hsl(222, 35%, 8%) 0%, hsl(222, 40%, 6%) 100%);
+  }
+  .status-pulse {
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Premium mobile touch targets */
+@media (max-width: 640px) {
+  .font-display {
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Product Tour highlight */
+.tour-highlight {
+  position: relative;
+  z-index: 150;
+  box-shadow: 0 0 0 4px hsl(213 94% 48% / 0.4), 0 0 30px hsl(213 94% 48% / 0.15);
+  border-radius: 12px;
+  transition: box-shadow 0.4s ease;
+}
